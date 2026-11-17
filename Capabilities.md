@@ -69,7 +69,7 @@ Bots do the work. Rooms let them work together (`README.md`, `src/rooms/`).
 
 - Each bot identity is one markdown file under `bot-prompts/` (`AGENTS.md`, `src/harness/main.py`).
 - The file stem is the bot id. Front matter holds name and role. The body holds instructions (`AGENTS.md`).
-- The repo ships `personal-assistant` plus specialist bots such as `music-librarian`, `research-partner`, `darkroom-bot`, `picasso-bot`, and `explainer` (`bot-prompts/`, `README.md`).
+- The repo ships `personal-assistant` plus specialist bots such as `music-librarian`, `research-partner`, `darkroom-bot`, `picasso-bot`, `explainer`, and `designer`, the design studio bot (`bot-prompts/`, `README.md`).
 - You can ask ZenBot for work. It answers directly or opens a room with the specialists that fit the job (`README.md`, `src/rooms/orchestrator.py`).
 - Rooms track turns and handoff between bots (`AGENTS.md`, `src/rooms/room.py`, `src/rooms/turns.py`, `src/rooms/handoff.py`).
 - Long sessions compact old turns into a summary. The task block stays pinned word for word (`README.md`, `src/generation/`).
@@ -132,6 +132,24 @@ Skills are task packages the router loads only when they help (`README.md`, `src
 - The GUI and `bot-prompts/` files reference skills by name (`src/harness/main.py`, `bot-prompts/`).
 
 Sources: `README.md`, `AGENTS.md`, `src/skills/catalog.py`, `src/skills/loader.py`, `skills/`, `bot-prompts/`.
+
+## Design studio
+
+The Designer bot builds a web page, a screen, or a layout as a live preview beside the chat (`README.md`, `AGENTS.md`, `bot-prompts/designer.md`).
+
+- You start a design from the Design page with New design, or you ask ZenBot. When the best fit for a request is the Designer, ZenBot opens that bot in a new conversation and no room opens (`AGENTS.md`, `src/rooms/orchestrator.py`).
+- A design is one self-contained HTML file under `designs/` in the vault. Style, script, fonts, and images are all inline, so it opens in any browser and works offline (`AGENTS.md`, `bot-prompts/designer.md`).
+- The preview pane sits beside the conversation and shows a new revision when the task that made it ends (`AGENTS.md`, `src/gui/DesignPane.jsx`).
+- You click an element in the preview and write a note about it. Up to 20 comments go to the bot with your next message (`AGENTS.md`, `src/harness/design_studio.py`).
+- The bot can ask up to 5 questions in a form before it starts. Your answers go back as an ordinary message (`AGENTS.md`, `src/gui/QuestionForm.jsx`).
+- The harness keeps each revision as a numbered copy, so version 1 stays version 1 after later changes (`AGENTS.md`, `src/harness/design_studio.py`).
+- Each design conversation gets its own new folder, so a new design never writes over an old one (`AGENTS.md`, `src/harness/design_studio.py`).
+- You can pick a design system for a conversation, and every design there follows its look. Two ship in `design-systems/`. Your own go in `design-systems/` in the vault, as a folder with `DESIGN.md` and an optional `tokens.css` (`AGENTS.md`, `src/harness/design_systems.py`, `design-systems/`).
+- The Design page shows a card for each design. A card opens the conversation the design was made in (`AGENTS.md`, `src/gui/app.jsx`).
+- The preview is closed by default. A bot-made page runs sandboxed and nothing in it loads from the network (`AGENTS.md`, `src/harness/api.py`).
+- The pane, the forms, and the comments work in the Designer's own conversation. In a room the Designer can still attach a design, but without them (`AGENTS.md`).
+
+Sources: `README.md`, `AGENTS.md`, `bot-prompts/designer.md`, `skills/design-studio/`, `design-systems/`, `src/harness/design_studio.py`, `src/harness/design_systems.py`, `src/harness/api.py`, `src/rooms/orchestrator.py`, `src/gui/DesignPane.jsx`, `src/gui/QuestionForm.jsx`, `src/gui/app.jsx`.
 
 ## Music discovery
 
